@@ -7,6 +7,7 @@ export interface PrintOptions {
   copies?: number;
   margins?: { marginType: "default" | "none" | "printableArea" | "custom" };
   landscape?: boolean;
+  thermalWidthMm?: 58 | 80;
   pageSize?:
     | "A4"
     | "A5"
@@ -39,7 +40,22 @@ export class PrintingService {
   ): Promise<void> {
     return new Promise((resolve, reject) => {
       let isSettled = false;
-      const win = new BrowserWindow({ show: false });
+      const thermalWidthMm = options.thermalWidthMm;
+      const printableWidthMm = thermalWidthMm
+        ? thermalWidthMm === 58
+          ? 48
+          : 72
+        : undefined;
+      const win = new BrowserWindow(
+        printableWidthMm
+          ? {
+              show: false,
+              width: Math.round((printableWidthMm / 25.4) * 96),
+              height: 800,
+              useContentSize: true,
+            }
+          : { show: false },
+      );
 
       const cleanup = () => {
         if (!win.isDestroyed()) {
@@ -49,8 +65,40 @@ export class PrintingService {
 
       win.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`);
 
-      win.webContents.on("did-finish-load", () => {
-        if (isSettled) return;
+      win.webContents.on("did-finish-load", async () => {
+        if (isSettled || win.isDestroyed()) return;
+
+        let resolvedPageSize = options.pageSize;
+        if (thermalWidthMm && !resolvedPageSize) {
+          try {
+            await win.webContents.insertCSS(
+              "html, body { margin: 0 !important; padding: 0 !important; }",
+            );
+            const contentHeightPx: number =
+              await win.webContents.executeJavaScript(
+                "Math.ceil(Math.max(document.body?.scrollHeight || 0, document.documentElement?.scrollHeight || 0))",
+              );
+            const measuredMicrons = Math.ceil(
+              (contentHeightPx / 96) * 25.4 * 1000,
+            );
+            resolvedPageSize = {
+              width: thermalWidthMm * 1000,
+              height: Math.max(60000, measuredMicrons + 8000),
+            };
+          } catch (measureErr) {
+            Logger.warn(
+              "PrintingService",
+              "Failed to measure thermal receipt height; using fallback page size",
+              measureErr,
+            );
+            resolvedPageSize = {
+              width: thermalWidthMm * 1000,
+              height: 297000,
+            };
+          }
+        }
+
+        if (isSettled || win.isDestroyed()) return;
 
         const printOpts: Electron.WebContentsPrintOptions = {
           silent: options.silent ?? true,
@@ -59,7 +107,7 @@ export class PrintingService {
           copies: options.copies ?? 1,
           margins: options.margins ?? { marginType: "printableArea" },
           landscape: options.landscape ?? false,
-          pageSize: options.pageSize as any,
+          pageSize: resolvedPageSize as any,
         };
 
         win.webContents.print(printOpts, (success, failureReason) => {

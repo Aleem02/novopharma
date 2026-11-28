@@ -1049,9 +1049,9 @@ export function setupIpcHandlers() {
     await enforceSecureIpc(event);
     const settings = SettingService.getAllSettings();
     return {
+      ...settings,
       app_version: app.getVersion(),
       build_mode: app.isPackaged ? "Production Build" : "Development Build",
-      ...settings,
     };
   });
 

@@ -15,7 +15,7 @@ export const SettingsView: React.FC = () => {
   const [versionInfo, setVersionInfo] = useState<{
     version: string;
     build: string;
-  }>({ version: "1.3.0", build: "Production Build" });
+  }>({ version: "1.6.3", build: "Production Build" });
   const [showReleaseNotes, setShowReleaseNotes] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -94,16 +94,18 @@ export const SettingsView: React.FC = () => {
 
   const loadSettings = async () => {
     try {
-      const data = await window.api.settings.getAll();
+      const [data, ver] = await Promise.all([
+        window.api.settings.getAll(),
+        window.api.settings.getVersion().catch(() => null),
+      ]);
       setSettings(data);
-      if (data.app_version) {
+      if (ver?.version) {
+        setVersionInfo(ver);
+      } else if (data.app_version) {
         setVersionInfo({
           version: data.app_version,
           build: data.build_mode || "Production Build",
         });
-      } else {
-        const ver = await window.api.settings.getVersion();
-        if (ver) setVersionInfo(ver);
       }
     } catch (e: any) {
       setError(e.message || "Failed to load settings");
@@ -122,7 +124,9 @@ export const SettingsView: React.FC = () => {
     setError("");
     setSuccess("");
     try {
-      await window.api.settings.update(settings);
+      const { app_version: _av, build_mode: _bm, ...persistableSettings } =
+        settings;
+      await window.api.settings.update(persistableSettings);
       setSuccess("Settings saved successfully");
     } catch (e: any) {
       setError(e.message || "Failed to save settings");

@@ -57,13 +57,15 @@ export const InvoiceView: React.FC = () => {
         return
       }
       
+      const thermalWidthMm = settings.receipt_width === '58' ? 58 : 80
       const html = renderToPrintHtml(
         <ThermalReceipt sale={sale} settings={settings} isDuplicate={isDuplicate} />
       )
       
       await window.api.print.printDocument(html, { 
         deviceName: printer,
-        margins: { marginType: 'none' }
+        margins: { marginType: 'none' },
+        thermalWidthMm
       })
       setPrintError('')
     } catch (e: any) {

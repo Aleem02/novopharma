@@ -51,7 +51,7 @@ export const ReleaseNotesModal: React.FC<ReleaseNotesModalProps> = ({
           <p className="text-sm text-teal-50 mt-1 font-medium">{activeNote.title}</p>
 
           {/* Version Selector Tabs */}
-          <div className="flex space-x-2 mt-4 pt-3 border-t border-white/15">
+          <div className="flex flex-wrap gap-2 mt-4 pt-3 border-t border-white/15">
             {RELEASE_NOTES.map(note => (
               <button
                 key={note.version}

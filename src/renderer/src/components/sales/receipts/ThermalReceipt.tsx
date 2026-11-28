@@ -11,18 +11,25 @@ interface ThermalReceiptProps {
 export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({ sale, settings, widthOverride, isDuplicate }) => {
   const width = widthOverride || settings.receipt_width || '80'
   const is58 = width === '58'
+  const paperWidth = is58 ? '58mm' : '80mm'
+  const printableMaxWidth = is58 ? '48mm' : '72mm'
 
   // CSS explicitly designed for thermal printers
   const styles = `
-    @page { margin: 0; }
+    @page {
+      size: ${paperWidth} auto;
+      margin: 0;
+    }
     .thermal-body {
       font-family: 'Courier New', Courier, monospace;
       font-size: ${is58 ? '10px' : '12px'};
       line-height: 1.2;
       color: #000;
-      margin: 0 auto;
+      margin: 0;
       padding: 0;
-      width: ${is58 ? '58mm' : '80mm'};
+      width: ${paperWidth};
+      max-width: 100%;
+      box-sizing: border-box;
       word-break: break-word;
       overflow-wrap: break-word;
       background: white;
@@ -30,6 +37,23 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({ sale, settings, 
     .receipt-container {
       padding: ${is58 ? '2mm' : '4mm'};
       box-sizing: border-box;
+    }
+    @media print {
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        background: #fff !important;
+      }
+      .thermal-body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: ${printableMaxWidth} !important;
+      }
+      .receipt-container {
+        padding: ${is58 ? '1.5mm' : '2mm'} !important;
+      }
     }
     .text-center { text-align: center; }
     .text-right { text-align: right; }
@@ -55,7 +79,7 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({ sale, settings, 
     .meta-info table { width: 100%; border-collapse: collapse; }
     .meta-info td { padding: 1px 0; vertical-align: top; }
     
-    .items-table { width: 100%; border-collapse: collapse; margin: 4px 0; }
+    .items-table { width: 100%; border-collapse: collapse; margin: 4px 0; table-layout: fixed; }
     .items-table th, .items-table td {
       text-align: left;
       padding: 2px 1px;

@@ -13,6 +13,26 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '1.6.3',
+    date: 'November 28, 2026',
+    title: 'Thermal Receipt Alignment Fix & Settings Version Accuracy',
+    highlights: [
+      'Fixed thermal receipt printing alignment so 58mm and 80mm POS bills print flush-left without right-side clipping.',
+      'Added automatic thermal receipt page sizing in Electron printing service for 58mm and 80mm rolls.',
+      'Fixed Settings so the live installed application version is always displayed accurately after updates.'
+    ],
+    sections: [
+      {
+        category: 'Bug Fixes',
+        items: [
+          'Thermal Receipt Alignment: Removed horizontal auto-centering in thermal receipt styles, added @page roll size rules and print-mode margin resets, and constrained print widths to 72mm (80mm roll) / 48mm (58mm roll) printable areas.',
+          'Thermal Print Page Sizing: Updated PrintingService to size the hidden print window and compute micron pageSize dimensions for 58mm and 80mm thermal receipts.',
+          'Settings Version Display: Prevented previously saved settings records from overriding the live packaged application version in Settings.'
+        ]
+      }
+    ]
+  },
+  {
     version: '1.6.2',
     date: 'October 14, 2026',
     title: 'Inventory Batch Search Combobox & Settings Update Checker',

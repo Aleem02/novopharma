@@ -51,13 +51,15 @@ export const PrintingSettings: React.FC<PrintingSettingsProps> = ({ settings, ha
         ]
       }
       
+      const thermalWidthMm = settings.receipt_width === '58' ? 58 : 80
       const html = renderToPrintHtml(
         <ThermalReceipt sale={testSale} settings={settings} />
       )
       
       await window.api.print.printDocument(html, { 
         deviceName: printer,
-        margins: { marginType: 'none' }
+        margins: { marginType: 'none' },
+        thermalWidthMm
       })
       alert('Test thermal print sent successfully!')
     } catch (e: any) {
