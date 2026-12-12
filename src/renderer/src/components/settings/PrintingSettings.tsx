@@ -46,8 +46,8 @@ export const PrintingSettings: React.FC<PrintingSettingsProps> = ({ settings, ha
         discount_amount: 0,
         total_amount: 55000,
         items: [
-          { medicine_name: 'Amoxicillin 500mg', batch_number: 'B101', quantity: 10, mrp: 500, selling_price: 500, tax_rate: 12, line_total: 5000 },
-          { medicine_name: 'Paracetamol 500mg (Long Name Test Example to see wrapping)', batch_number: 'B102', quantity: 20, mrp: 200, selling_price: 200, tax_rate: 12, line_total: 4000 }
+          { product: { name: 'Amoxicillin 500mg' }, batch_number: 'B101', entered_quantity: 10, sale_unit: 'Tab', mrp: 500, selling_price: 500, tax_rate: 12, line_total: 5000, discount_amount: 0 },
+          { product: { name: 'Paracetamol 500mg (Long Name Test Example to see wrapping)' }, batch_number: 'B102', entered_quantity: 20, sale_unit: 'Tab', mrp: 200, selling_price: 200, tax_rate: 12, line_total: 4000, discount_amount: 0 }
         ]
       }
       
@@ -58,7 +58,7 @@ export const PrintingSettings: React.FC<PrintingSettingsProps> = ({ settings, ha
       
       await window.api.print.printDocument(html, { 
         deviceName: printer,
-        margins: { marginType: 'none' },
+        margins: { marginType: 'printableArea' },
         thermalWidthMm
       })
       alert('Test thermal print sent successfully!')

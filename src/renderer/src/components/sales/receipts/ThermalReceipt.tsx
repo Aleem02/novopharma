@@ -52,7 +52,7 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({ sale, settings, 
         max-width: ${printableMaxWidth} !important;
       }
       .receipt-container {
-        padding: ${is58 ? '1.5mm' : '2mm'} !important;
+        padding: ${is58 ? '1.5mm 1.5mm 1.5mm 3mm' : '2mm 2mm 2mm 4mm'} !important;
       }
     }
     .text-center { text-align: center; }

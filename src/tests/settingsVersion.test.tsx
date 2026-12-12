@@ -13,11 +13,11 @@ describe('Settings Version Display & Release Notes', () => {
     vi.clearAllMocks()
     mockGetAll.mockResolvedValue({
       pharmacy_name: 'Test Pharmacy',
-      app_version: '1.6.2', // Simulate stale value stored in SQLite
+      app_version: '1.6.3', // Simulate stale value stored in SQLite
       build_mode: 'Production Build'
     })
     mockGetVersion.mockResolvedValue({
-      version: '1.6.3',
+      version: '1.6.4',
       build: 'Production Build'
     })
 
@@ -44,20 +44,20 @@ describe('Settings Version Display & Release Notes', () => {
     })
   })
 
-  it('includes v1.6.3 as the latest release note entry', () => {
-    expect(RELEASE_NOTES[0].version).toBe('1.6.3')
+  it('includes v1.6.4 as the latest release note entry', () => {
+    expect(RELEASE_NOTES[0].version).toBe('1.6.4')
   })
 
   it('displays live version from getVersion even if stale app_version exists in settings', async () => {
     render(<SettingsView />)
 
-    const versionEls = await screen.findAllByText(/v1\.6\.3/)
+    const versionEls = await screen.findAllByText(/v1\.6\.4/)
     expect(versionEls.length).toBeGreaterThanOrEqual(2)
   })
 
   it('does not persist app_version or build_mode when saving settings', async () => {
     render(<SettingsView />)
-    await screen.findAllByText(/v1\.6\.3/)
+    await screen.findAllByText(/v1\.6\.4/)
 
     const saveBtn = screen.getByRole('button', { name: /Save All Settings/i })
     fireEvent.click(saveBtn)

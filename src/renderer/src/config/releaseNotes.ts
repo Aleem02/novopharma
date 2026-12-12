@@ -13,6 +13,26 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: ReleaseNote[] = [
   {
+    version: '1.6.4',
+    date: 'December 12, 2026',
+    title: 'Thermal Receipt Left-Edge Margin & Printable Area Alignment',
+    highlights: [
+      'Fixed slight left-edge character clipping on 58mm and 80mm thermal receipts.',
+      'Switched thermal print margins to honor printer hardware printable area boundaries.',
+      'Improved Test Thermal Print sample output in Settings to display realistic item names and units.'
+    ],
+    sections: [
+      {
+        category: 'Bug Fixes',
+        items: [
+          'Left-Edge Clipping Fix: Switched thermal receipt print calls from marginType "none" to "printableArea" so Chromium starts inside the Windows printer driver printable origin instead of the unprintable physical left edge.',
+          'Safe Left Padding: Increased print-mode left padding in ThermalReceipt (4mm for 80mm rolls, 3mm for 58mm rolls) to prevent clipping on drivers that report zero hardware offset.',
+          'Test Thermal Print Sample Data: Updated sample line items in Printing Settings to match the ThermalReceipt product and quantity schema.'
+        ]
+      }
+    ]
+  },
+  {
     version: '1.6.3',
     date: 'November 28, 2026',
     title: 'Thermal Receipt Alignment Fix & Settings Version Accuracy',

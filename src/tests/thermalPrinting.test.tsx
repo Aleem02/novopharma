@@ -71,6 +71,7 @@ describe('ThermalReceipt print alignment', () => {
 
     expect(html).toContain('size: 80mm auto;')
     expect(html).toContain('max-width: 72mm !important;')
+    expect(html).toContain('padding: 2mm 2mm 2mm 4mm !important;')
     expect(html).toContain('table-layout: fixed;')
     expect(html).not.toContain('margin: 0 auto')
   })
@@ -82,6 +83,7 @@ describe('ThermalReceipt print alignment', () => {
 
     expect(html).toContain('size: 58mm auto;')
     expect(html).toContain('max-width: 48mm !important;')
+    expect(html).toContain('padding: 1.5mm 1.5mm 1.5mm 3mm !important;')
     expect(html).not.toContain('margin: 0 auto')
   })
 })
@@ -99,7 +101,7 @@ describe('PrintingService.printDocument', () => {
   it('configures hidden window and micron pageSize for 80mm thermal receipts', async () => {
     const promise = PrintingService.printDocument('<html><body>Receipt</body></html>', {
       deviceName: 'POS-80',
-      margins: { marginType: 'none' },
+      margins: { marginType: 'printableArea' },
       thermalWidthMm: 80
     })
 
@@ -120,7 +122,7 @@ describe('PrintingService.printDocument', () => {
     expect(mockPrint).toHaveBeenCalledWith(
       expect.objectContaining({
         deviceName: 'POS-80',
-        margins: { marginType: 'none' },
+        margins: { marginType: 'printableArea' },
         pageSize: {
           width: 80000,
           height: Math.max(60000, Math.ceil((400 / 96) * 25.4 * 1000) + 8000)

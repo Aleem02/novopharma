@@ -64,7 +64,7 @@ export const InvoiceView: React.FC = () => {
       
       await window.api.print.printDocument(html, { 
         deviceName: printer,
-        margins: { marginType: 'none' },
+        margins: { marginType: 'printableArea' },
         thermalWidthMm
       })
       setPrintError('')

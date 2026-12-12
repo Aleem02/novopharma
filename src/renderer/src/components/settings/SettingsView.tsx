@@ -15,7 +15,7 @@ export const SettingsView: React.FC = () => {
   const [versionInfo, setVersionInfo] = useState<{
     version: string;
     build: string;
-  }>({ version: "1.6.3", build: "Production Build" });
+  }>({ version: "1.6.4", build: "Production Build" });
   const [showReleaseNotes, setShowReleaseNotes] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
